@@ -708,6 +708,40 @@ select.st-prog{color:var(--warn-text);font-weight:600}
 
 
 
+
+/* ===== v7: premium printouts ===== */
+@page{size:letter;margin:.5in}
+#printSheet .pd-page{-webkit-print-color-adjust:exact;print-color-adjust:exact;--pa:var(--p-accent,#c1868f);--pp:var(--p-primary,#7a4b56)}
+#printSheet .pd-head{position:relative;isolation:isolate;overflow:hidden;border:1px solid color-mix(in srgb,var(--pa) 45%,#fff);border-radius:16px;padding:30px 28px 18px;margin:0 0 26px;background:linear-gradient(180deg,color-mix(in srgb,var(--pa) 9%,#fff),#fff 75%);box-shadow:inset 0 0 0 6px #fff,inset 0 0 0 7px color-mix(in srgb,var(--pa) 28%,#fff)}
+#printSheet .pd-art{position:absolute;inset:0;z-index:-1;pointer-events:none;color:color-mix(in srgb,var(--pa) 38%,#fff)}
+#printSheet .pd-sprig{position:absolute;width:120px;height:120px}
+#printSheet .pd-sprig.a{left:-18px;bottom:-26px}
+#printSheet .pd-sprig.b{right:-18px;bottom:-26px;transform:scaleX(-1)}
+#printSheet .pd-eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:10px;letter-spacing:.3em;color:var(--pp)}
+#printSheet .pd-eyebrow::before,#printSheet .pd-eyebrow::after{content:"";width:26px;height:1px;background:color-mix(in srgb,var(--pa) 70%,#fff)}
+#printSheet .pd-page h1{font-size:44px;margin:8px 0 6px}
+#printSheet .pd-orn{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:14px;color:color-mix(in srgb,var(--pa) 80%,#fff);font-size:11px}
+#printSheet .pd-orn i{width:60px;height:1px;background:currentColor;opacity:.7}
+#printSheet .pd-sub{display:inline-block;margin-top:12px;padding:5px 14px;border-radius:99px;background:color-mix(in srgb,var(--pa) 10%,#fff);color:var(--pp)!important;font-weight:600;font-size:11.5px}
+#printSheet .pd-page h2{display:flex;align-items:center;gap:12px;font-size:24px;margin:30px 0 12px;break-after:avoid}
+#printSheet .pd-page h2::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--pa) 35%,#fff)}
+#printSheet .pd-t{border-collapse:separate;border-spacing:0;border:1px solid color-mix(in srgb,var(--pa) 25%,#eee);border-radius:12px;overflow:hidden}
+#printSheet .pd-t th{background:color-mix(in srgb,var(--pa) 12%,#fff)!important;color:var(--pp)!important;font-size:9.5px;letter-spacing:.12em;font-weight:700;padding:9px 10px;border-bottom:1px solid color-mix(in srgb,var(--pa) 30%,#fff)}
+#printSheet .pd-t td{padding:8px 10px;border-bottom:1px solid #f2ecea}
+#printSheet .pd-t tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--pa) 4%,#fff)!important}
+#printSheet .pd-t tbody tr:last-child td{border-bottom:none}
+#printSheet .pd-t td:first-child{font-weight:600;color:#2b2224}
+#printSheet .pd-t tr{break-inside:avoid}
+#printSheet .pd-tgrid{gap:12px}
+#printSheet .pd-tbl{border:1px solid color-mix(in srgb,var(--pa) 30%,#eee);border-top:4px solid var(--pa);border-radius:12px;padding:12px 14px 10px;background:#fff}
+#printSheet .pd-tbl h3{font-size:19px;padding-bottom:6px;margin-bottom:8px;border-bottom:1px solid color-mix(in srgb,var(--pa) 25%,#fff)}
+#printSheet .pd-tbl ol{line-height:1.75}
+#printSheet .pd-tbl ol li::marker{color:var(--pa);font-weight:700}
+#printSheet .pd-card{border-bottom:1px dashed #cfc6c4}
+#printSheet .pd-card-in{width:80%;max-width:6.4in;position:relative;isolation:isolate;overflow:hidden;padding:54px 90px 46px;border:1px solid color-mix(in srgb,var(--pa) 50%,#fff);border-radius:14px;box-shadow:inset 0 0 0 7px #fff,inset 0 0 0 8px color-mix(in srgb,var(--pa) 30%,#fff);background:linear-gradient(180deg,color-mix(in srgb,var(--pa) 7%,#fff),#fff 70%)}
+#printSheet .pd-card-in .pd-sprig{width:110px;height:110px}
+#printSheet .pd-card-c{color:var(--pp)}
+@media (max-width:720px){#printSheet .pd-card-in{padding:40px 30px}#printSheet .pd-page h1{font-size:32px}}
 /* ===== v6: site-wide premium styling ===== */
 :root{--px-sh:0 1px 2px rgba(0,0,0,.04),0 24px 48px -30px color-mix(in srgb,var(--primary) 55%,transparent);--px-bd:color-mix(in srgb,var(--line) 85%,transparent);--px-track:color-mix(in srgb,var(--line) 85%,var(--surface))}
 html.dark{--px-sh:0 1px 0 rgba(255,255,255,.03) inset,0 24px 48px -30px rgba(0,0,0,.7)}
@@ -2952,6 +2986,7 @@ window.__CONFIG__=window.TEMPLATES.wedding;</script>
     var el=document.getElementById('printSheet'); if(!el){ el=document.createElement('div'); el.id='printSheet'; document.body.appendChild(el); }
     el.className='pd pd-'+id;
     el.innerHTML='<div class="pd-bar"><button class="pd-btn" data-pd-print>'+esc(t('Print or save as PDF'))+'</button><button class="pd-btn ghost" data-pd-close>'+esc(t('Close'))+'</button></div><div class="pd-page">'+d.build()+'</div>';
+    try{ el.querySelectorAll('.pd-head,.pd-card-in').forEach(function(x){ x.insertAdjacentHTML('afterbegin','<span class="pd-art" aria-hidden="true">'+pxSprig('pd-sprig a')+pxSprig('pd-sprig b')+'</span>'); }); el.querySelectorAll('.pd-head').forEach(function(x){ x.insertAdjacentHTML('beforeend','<div class="pd-orn" aria-hidden="true"><i></i><span>\u2665</span><i></i></div>'); }); }catch(e){}
     document.body.classList.add('pd-on'); el.scrollTop=0;
     el.querySelector('[data-pd-close]').onclick=function(){ document.body.classList.remove('pd-on'); el.innerHTML=''; };
     el.querySelector('[data-pd-print]').onclick=function(){ window.print(); };
